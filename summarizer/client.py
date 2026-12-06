@@ -21,8 +21,11 @@ class Summarizer:
             reply = self.client.messages.create(
                 model=self.model,
                 max_tokens=300,
-                temperature=0.2,
-                system="Summarize these meeting notes in two sentences.",
+                system=(
+                    "Summarize these meeting notes in two sentences. "
+                    "Be concise and factual, use plain wording, and keep the same "
+                    "structure and style every time."
+                ),
                 messages=[{"role": "user", "content": piece}],
             )
             parts.append("".join(block.text for block in reply.content if block.type == "text"))
